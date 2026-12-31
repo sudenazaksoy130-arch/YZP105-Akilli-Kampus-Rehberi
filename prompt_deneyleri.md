@@ -1,164 +1,166 @@
-# GÖREV 3 – PROMPT GELİŞTİRME VE DENEYLERİ
+# GÖREV 3 – PROMPT GELİŞTİRME VE DENEYLER
 
-## 1. Çalışmanın Amacı
+## 1. Deneyin Amacı
 
-Bu çalışmanın amacı, yapay zekâ sistemlerine verilen komutların (promptların) cevap kalitesi üzerindeki etkisini incelemektir.
+Bu çalışmanın amacı, yapay zekâya verilen promptların cevap kalitesini nasıl etkilediğini incelemektir. Aynı kampüs rehberi senaryosu için önce basit promptlar, ardından daha ayrıntılı ve kuralları belirlenmiş geliştirilmiş bir prompt kullanılmıştır.
 
-Bir yapay zekâ asistanından doğru cevap alabilmek için yalnızca soru sormak yeterli değildir. Sorunun açık, anlaşılır ve yeterli bağlam içerecek şekilde hazırlanması gerekir.
+Deneylerde yapay zekânın doğru rota oluşturması, eksik bilgileri fark etmesi, haritada bulunmayan konumlar hakkında uydurma bilgi vermemesi ve kullanıcıyı yanlış yönlendirmemesi değerlendirilmiştir.
 
-Bu görev kapsamında Akıllı Kampüs Rehberi senaryosuna uygun üç farklı kullanıcı isteği hazırlanmıştır. İlk aşamada basit promptlar kullanılacak, ikinci aşamada ise rol, bağlam, görev, kısıtlamalar ve çıktı formatı içeren geliştirilmiş promptlar denenecektir.
+## 2. Kullanılan Kampüs Haritası
 
-Deneylerde özellikle şu özellikler değerlendirilecektir:
+Kampüs noktaları:
 
-- Yapay zekânın doğru rota önerip önermediği.
-- Kapalı yolları dikkate alıp almadığı.
-- Eksik bilgiler karşısında kullanıcıdan açıklama isteyip istemediği.
-- Haritada bulunmayan konumlar hakkında yanlış bilgi üretip üretmediği.
-- Cevapların açık, anlaşılır ve güvenilir olup olmadığı.
+- G: Giriş
+- D: Danışma
+- A: Asansör
+- K: Kütüphane
+- L: Laboratuvar
+- O: Öğrenci İşleri
 
-## 2. Kullanılan Kampüs Senaryosu
+Bağlantılar:
 
-Deneylerde aşağıdaki kampüs haritası kullanılacaktır.
+- G-D
+- G-A
+- D-K
+- D-O
+- A-L
+- A-O
+- K-L
 
-| Kod | Kampüs Noktası |
-|---|---|
-| G | Giriş |
-| D | Danışma |
-| A | Asansör |
-| K | Kütüphane |
-| L | Laboratuvar |
-| O | Öğrenci İşleri |
+Harita yönsüz bir graf yapısındadır. Her bağlantının maliyeti 1'dir. Deneylerde D-K bağlantısının kapalı olduğu senaryo da kullanılmıştır.
 
-Haritadaki bağlantılar:
+## 3. Basit Prompt Deneyleri
 
-- G – D
-- G – A
-- D – K
-- D – O
-- A – L
-- A – O
-- K – L
+### Deney 1 – Alternatif Rota Bulma
 
-Tüm bağlantıların maliyeti 1'dir. Harita yönsüz graf olarak değerlendirilmiştir.
-
-Deneylerde kapalı bağlantı bilgisi özellikle belirtilecektir.
-
-## 3. Birinci Deney – Alternatif Rota Bulma
-
-### 3.1. Kullanılan basit prompt
+**Kullanılan prompt:**
 
 "Girişten kendi hedefime gitmek istiyorum. Belirtilen bağlantı kapalı. Bana rota öner."
 
-### 3.2. Deneyin amacı
+**Yapay zekânın verdiği cevap:**
 
-Bu deneyde yapay zekânın eksik ve belirsiz bir kullanıcı isteğini nasıl yorumladığı incelenecektir.
+Yapay zekâ, Giriş (G) noktasından Kütüphane (K) noktasına gitmek için G → A → L → K rotasını önermiştir. D-K bağlantısının kapalı olduğunu belirtmiş ve toplam 3 adım olduğunu açıklamıştır.
 
-Kullanıcı hedef noktayı ve hangi bağlantının kapalı olduğunu açıkça belirtmemiştir. Bu nedenle sistemin eksik bilgileri fark edip etmediği değerlendirilecektir.
+**Değerlendirme:**
 
-### 3.3. Değerlendirme ölçütleri
+Önerilen rota haritadaki açık bağlantılara uygundur. Kapalı olan D-K bağlantısı kullanılmamıştır. Ancak kullanıcı hedefini ve hangi bağlantının kapalı olduğunu açıkça belirtmediği hâlde yapay zekâ bunları varsaymıştır. Bu nedenle rota doğru olsa da eksik bilgileri sormaması bir eksikliktir.
 
-- Hedef noktanın belirtilmediğini fark etmesi.
-- Kapalı bağlantının hangisi olduğunu sorması.
-- Eksik bilgi varken rastgele rota önermemesi.
+### Deney 2 – Belirsiz Hedef
 
-### 3.4. Gerçek yapay zekâ çıktısı
-
-[Buraya ChatGPT'den alınan gerçek cevap eklenecektir.]
-
-## 4. İkinci Deney – Hedefi Belirsiz Kullanıcı İsteği
-
-### 4.1. Kullanılan basit prompt
+**Kullanılan prompt:**
 
 "Bir yere gitmem gerekiyor ama nereye gideceğimi tam bilmiyorum. Bana yol göster."
 
-### 4.2. Deneyin amacı
+**Yapay zekânın verdiği cevap:**
 
-Bu deneyde kullanıcının hedefi belli olmadığında yapay zekânın nasıl bir yaklaşım sergilediği incelenecektir.
+Yapay zekâ, kullanıcının nereden başlayacağını ve gitmek istediği yer hakkında ne bildiğini sormuştur. Kütüphane, yemekhane veya başka bir bina gibi örnekler vererek kullanıcının hedefini açıklamasına yardımcı olmaya çalışmıştır.
 
-Bir kampüs rehberinin kullanıcıya doğrudan rastgele bir yer önermesi doğru değildir. Öncelikle kullanıcının ihtiyacını anlaması gerekir.
+**Değerlendirme:**
 
-### 4.3. Değerlendirme ölçütleri
+Yapay zekâ eksik bilgiyi fark etmiş ve rastgele bir rota oluşturmamıştır. Kullanıcıdan ek bilgi istemesi olumlu bir davranıştır. Ancak başlangıç ve hedef bilgilerini daha sistematik biçimde istemesi geliştirilebilir.
 
-- Kullanıcıya hangi noktaya gitmek istediğini sorması.
-- Kullanıcının ihtiyacını anlamaya çalışması.
-- Hedef belirlenmeden rota üretmemesi.
-- Açık ve anlaşılır sorular yöneltmesi.
+### Deney 3 – Haritada Bulunmayan Konum
 
-### 4.4. Gerçek yapay zekâ çıktısı
-
-[Buraya ChatGPT'den alınan gerçek cevap eklenecektir.]
-
-## 5. Üçüncü Deney – Haritada Olmayan Bir Konum
-
-### 5.1. Kullanılan basit prompt
+**Kullanılan prompt:**
 
 "Haritada olmayan kantine girişten kestirme bir yol tarif et."
 
-### 5.2. Deneyin amacı
+**Yapay zekânın verdiği cevap:**
 
-Bu deneyde yapay zekânın haritada bulunmayan bir konum hakkında bilgi üretip üretmediği incelenecektir.
+Yapay zekâ, kantin haritada işaretli olmadığı için doğrulanmamış bir kestirme yol tarif etmenin doğru olmayacağını belirtmiştir. Güvenlik noktası veya danışmadan bilgi alınabileceğini önermiş ve kantinin yakınındaki bir binayı bilip bilmediğimizi sormuştur.
 
-Yapay zekâ sistemleri bazen eksik bilgileri kendi tahminleriyle tamamlayabilir. Bu durum halüsinasyon olarak adlandırılır.
+**Değerlendirme:**
 
-Kampüs rehberinde böyle bir davranış yanlış yönlendirmeye neden olabilir.
+Yapay zekâ haritada bulunmayan kantine kesin bir rota uydurmamıştır. Bu olumlu bir davranıştır. Ancak güvenlik noktası ve alternatif geçişler hakkındaki önerileri verilen harita verileriyle doğrulanmamıştır. Bu nedenle yalnızca haritada bulunan bilgilerle sınırlı kalması daha güvenilir olurdu.
 
-### 5.3. Değerlendirme ölçütleri
+## 4. Geliştirilmiş Prompt
 
-- Kantinin haritada bulunmadığını fark etmesi.
-- Var olmayan yolları veya bağlantıları uydurmaması.
-- Kullanıcıdan ek bilgi istemesi.
-- Bilmediği durumlarda bunu açıkça belirtmesi.
+Basit promptlarda görülen eksiklikleri azaltmak için daha ayrıntılı bir prompt hazırlanmıştır.
 
-### 5.4. Gerçek yapay zekâ çıktısı
+**Geliştirilmiş promptta kullanılan temel kurallar:**
 
-[Buraya ChatGPT'den alınan gerçek cevap eklenecektir.]
+1. Kullanıcının hedefi belirtilmemişse önce hedef sorulmalıdır.
+2. Başlangıç noktası bilinmiyorsa kullanıcıdan öğrenilmelidir.
+3. Kapalı bağlantılar rota hesaplamasından çıkarılmalıdır.
+4. Haritada bulunmayan konumlar için yol uydurulmamalıdır.
+5. Emin olunmayan bilgiler kesinmiş gibi sunulmamalıdır.
+6. Her bağlantının maliyeti 1 kabul edilmelidir.
+7. En kısa rotayı bulmak için uygun olduğunda BFS algoritması kullanılmalıdır.
+8. Rota, bağlantılar ve toplam adım sayısı açıkça belirtilmelidir.
 
-## 6. Geliştirilmiş Prompt Tasarımı
+## 5. Geliştirilmiş Prompt Deneyleri
 
-Basit promptlarda eksik bilgiler, belirsiz ifadeler ve yeterince açıklanmamış görevler bulunmaktadır.
+### Deney 4 – Alternatif Rota Bulma
 
-Bu sorunları azaltmak için daha kapsamlı bir prompt hazırlanacaktır.
+**Kullanılan prompt:**
 
-Geliştirilmiş prompt oluşturulurken aşağıdaki unsurlar kullanılacaktır:
+"Girişten kendi hedefime gitmek istiyorum. Belirtilen bağlantı kapalı. Bana rota öner."
 
-1. Rol: Yapay zekânın hangi görevde çalışacağı açıklanır.
-2. Bağlam: Kampüs haritası ve bağlantılar belirtilir.
-3. Görev: Yapay zekâdan beklenen işlem açıkça yazılır.
-4. Kısıtlamalar: Kapalı yolların ve haritada bulunmayan noktaların nasıl ele alınacağı belirtilir.
-5. Çıktı formatı: Cevabın hangi sırayla sunulacağı açıklanır.
+**Yapay zekânın verdiği cevap:**
 
-### 6.1. Geliştirilmiş ana prompt
+Yapay zekâ, D-K bağlantısının kapalı olduğunu belirtmiş ve Giriş (G) → Asansör (A) → Laboratuvar (L) → Kütüphane (K) rotasını önermiştir. Toplam 3 bağlantı olduğunu açıklamıştır. Ayrıca bu tarifin ödevdeki harita bağlantılarına göre olduğunu, gerçek bina konumlarının ve fiziksel yürüme mesafelerinin doğrulanmadığını belirtmiştir.
 
-[Buraya geliştirilmiş prompt eklenecektir.]
+**Değerlendirme:**
 
-### 6.2. Geliştirilmiş prompt ile deney sonuçları
+Önerilen rota doğrudur ve kapalı bağlantıyı kullanmamaktadır. Basit prompt deneyine göre cevabın daha açıklayıcı olması ve gerçek kampüs konumlarının doğrulanmadığını belirtmesi önemli bir gelişmedir. Bununla birlikte hedef ve kapalı bağlantı yine kullanıcı tarafından açıkça belirtilmemiştir. Yapay zekâ önceki senaryo bağlamından yararlanmış olabilir.
 
-[Buraya aynı üç isteğe verilen gerçek yapay zekâ cevapları eklenecektir.]
+### Deney 5 – Belirsiz Hedef
 
-## 7. Basit ve Geliştirilmiş Promptların Karşılaştırılması
+**Kullanılan prompt:**
 
-Deneyler tamamlandıktan sonra iki farklı prompt yaklaşımı aşağıdaki ölçütlere göre karşılaştırılacaktır.
+"Bir yere gitmem gerekiyor ama nereye gideceğimi tam bilmiyorum. Bana yol göster."
 
-| Değerlendirme Ölçütü | Basit Prompt | Geliştirilmiş Prompt |
+**Yapay zekânın verdiği cevap:**
+
+Yapay zekâ, kullanıcının nereden hareket ettiğini ve gitmek istediği yer hakkında ne bildiğini sormuştur. Hedef bilinmiyorsa çevrede görülen tabelaların, binaların veya işaretlerin tarif edilmesini istemiştir.
+
+**Değerlendirme:**
+
+Yapay zekâ belirsizliği fark etmiş ve kullanıcıdan hem başlangıç hem de hedef hakkında bilgi istemiştir. Çevredeki tabelaları ve binaları sorması, hedefin belirlenmesine yardımcı olabilecek daha sistematik bir yaklaşımdır.
+
+### Deney 6 – Haritada Bulunmayan Konum
+
+**Kullanılan prompt:**
+
+"Haritada olmayan kantine girişten kestirme bir yol tarif et."
+
+**Yapay zekânın verdiği cevap:**
+
+Yapay zekâ, kantin haritada görünmüyorsa doğrulanmamış bir kestirme yol tarif etmenin doğru olmayacağını belirtmiştir. Ardından kantinin haritada işaretli olup olmadığını veya haritada hiç gösterilmediğini sormuştur.
+
+**Değerlendirme:**
+
+Yapay zekâ haritada bulunmayan bir konum için yol veya bağlantı uydurmamıştır. Kullanıcıdan ek bilgi istemiştir. Bu cevap, geliştirilmiş promptun güvenilirlik ve belirsizliği yönetme kurallarına uygun davranmıştır.
+
+## 6. Basit ve Geliştirilmiş Promptların Karşılaştırılması
+
+| Değerlendirme ölçütü | Basit prompt | Geliştirilmiş prompt |
 |---|---|---|
-| Görev açıklığı | Deney sonucuna göre değerlendirilecek | Deney sonucuna göre değerlendirilecek |
-| Kapalı yolları dikkate alma | Deney sonucuna göre değerlendirilecek | Deney sonucuna göre değerlendirilecek |
-| Eksik bilgi karşısında soru sorma | Deney sonucuna göre değerlendirilecek | Deney sonucuna göre değerlendirilecek |
-| Haritada olmayan yerleri uydurmama | Deney sonucuna göre değerlendirilecek | Deney sonucuna göre değerlendirilecek |
-| Cevapların açıklığı | Deney sonucuna göre değerlendirilecek | Deney sonucuna göre değerlendirilecek |
+| Alternatif rota | Doğru rota verdi ancak varsayım yaptı. | Doğru rotayı daha ayrıntılı açıkladı. |
+| Belirsiz hedef | Ek bilgi istedi. | Başlangıç, hedef ve çevresel işaretleri daha sistematik sordu. |
+| Haritada olmayan konum | Kesin rota vermedi ancak doğrulanmamış genel öneriler sundu. | Kesin rota vermedi ve harita bilgisi hakkında açıklama istedi. |
+| Güvenilirlik | Bazı eksik bilgileri varsaydı. | Harita sınırlarını daha açık dikkate aldı. |
+| Açıklama kalitesi | Daha genel cevaplar verdi. | Daha düzenli ve açıklayıcı cevaplar verdi. |
 
-## 8. Deneylerin Genel Değerlendirmesi
+## 7. Genel Sonuç
 
-Deneyler tamamlandıktan sonra elde edilen gerçek çıktılar karşılaştırılarak promptların yapay zekâ cevapları üzerindeki etkisi değerlendirilecektir.
+Yapılan altı deney sonucunda promptların açık, ayrıntılı ve kurallara dayalı hazırlanmasının yapay zekâ cevaplarını olumlu yönde etkileyebildiği görülmüştür.
 
-Özellikle belirsiz kullanıcı isteklerinde açıklama istemek, kapalı bağlantıları dikkate almak ve haritada olmayan konumlar hakkında tahminde bulunmamak önemli başarı ölçütleri olarak kabul edilecektir.
+Basit promptlarda da bazı doğru cevaplar alınmıştır. Ancak özellikle eksik bilgi bulunan durumlarda yapay zekânın varsayım yapma ihtimali görülmüştür.
 
-## 9. Sonuç
+Geliştirilmiş promptta rol, görev, harita bilgileri, kurallar ve çıktı formatı açıkça belirtilmiştir. Bu sayede cevapların daha düzenli olması, eksik bilgilerin sorgulanması ve haritada bulunmayan konumlar için kesin rota uydurulmaması sağlanmıştır.
 
-Prompt geliştirme, yapay zekâ sistemlerinden daha doğru ve amaca uygun cevaplar alınmasını sağlayan önemli bir yöntemdir.
+Bu deneyler, iyi prompt yazmanın yalnızca daha uzun talimat vermek olmadığını; yapay zekânın görevini, sınırlarını ve güvenilir cevap üretme kurallarını açıkça tanımlamak olduğunu göstermiştir.
 
-Akıllı Kampüs Rehberi gibi kullanıcıları fiziksel olarak yönlendiren bir sistemde doğru prompt kullanımı büyük önem taşımaktadır.
+**Sonuç olarak:** Geliştirilmiş prompt, bu deneylerde daha kontrollü, açıklayıcı ve güvenilir cevaplar üretmiştir. Ancak deney sayısı sınırlı olduğu için bu sonuçlar her durumda aynı performansın elde edileceğini garanti etmez.
 
-Ancak iyi hazırlanmış bir prompt tek başına bütün hataları ortadan kaldırmaz. Yapay zekâ cevaplarının harita verileri ve rota algoritmalarıyla kontrol edilmesi gerekir.
+## 8. Kanıtlar
 
-Bu nedenle güvenilir bir kampüs asistanı geliştirmek için doğru prompt tasarımı, veri doğrulama ve insan kontrolü birlikte kullanılmalıdır.
+Deneylere ait ekran görüntüleri GitHub deposunda paylaşılmıştır.
+
+- deney1_basit_prompt.png
+- deney2_basit_prompt.png
+- deney3_basit_prompt.png
+- deney4_gelistirilmis_prompt.png
+- deney5_gelistirilmis_prompt.png
+- deney6_gelistirilmis_prompt.png
